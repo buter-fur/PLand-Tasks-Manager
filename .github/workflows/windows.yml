@@ -1,0 +1,59 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Unit tests (pure Dart)
+        run: |
+          flutter test test/api_base_test.dart
+          flutter test test/text_repair_test.dart
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $src = "build\windows\x64\runner\Release"
+          $out = "PLand-Windows-x64.zip"
+          Compress-Archive -Path "$src\*" -DestinationPath $out -Force
+          $size = [math]::Round((Get-Item $out).Length / 1MB, 1)
+          "Windows 产物：$out（$size MB）" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PLand-Windows-x64
+          path: PLand-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30

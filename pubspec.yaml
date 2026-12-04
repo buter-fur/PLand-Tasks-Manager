@@ -1,0 +1,33 @@
+name: pland
+description: PLand — 只告诉你今天做多少就够了。
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  sqlite3: ^2.7.6
+  sqlite3_flutter_libs: ^0.5.32
+  http: ^0.13.6
+  flutter_secure_storage: ^9.2.2
+  file_picker: ^8.1.7
+  path_provider: ^2.1.5
+  pdf_text:
+    path: third_party/pdf_text
+  archive: ^3.6.1
+  web: ^1.1.2
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  test: ^1.25.8
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

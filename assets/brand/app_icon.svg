@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" rx="228" ry="228" fill="#1F4B3A"/>
+  <g fill="#F2F7F2" font-family="DIN Condensed, DIN Alternate, Arial Narrow, sans-serif" font-weight="700" font-size="415">
+    <text x="33" y="700">P</text>
+    <text x="515" y="700">and</text>
+  </g>
+  <polygon points="204.5,638.5 299.0,733.0 513.5,518.5 472.5,477.5 299.0,651.0 245.5,597.5" fill="#7FB79A"/>
+</svg>

@@ -1,0 +1,3038 @@
+{
+  "A 稳健型-old": [
+    {
+      "day": 1,
+      "probe": false,
+      "quotaMin": 198,
+      "doneMin": 124,
+      "calibration": 0.888,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 2,
+      "probe": false,
+      "quotaMin": 176,
+      "doneMin": 124,
+      "calibration": 0.833,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 3,
+      "probe": false,
+      "quotaMin": 165,
+      "doneMin": 124,
+      "calibration": 0.808,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 4,
+      "probe": false,
+      "quotaMin": 160,
+      "doneMin": 124,
+      "calibration": 0.798,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 5,
+      "probe": false,
+      "quotaMin": 158,
+      "doneMin": 124,
+      "calibration": 0.794,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 6,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.793,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 7,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.792,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 8,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 9,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 10,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 11,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 12,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 13,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 14,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 15,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 16,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 17,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 18,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 19,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 20,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 21,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 22,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 23,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 24,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.792,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 25,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 26,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 27,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 28,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 29,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 30,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 31,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 32,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 33,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 34,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 35,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 36,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 37,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 38,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 39,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 40,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 41,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 42,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 43,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 44,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 45,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 46,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 47,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.792,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 48,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 49,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 50,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 51,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 52,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 53,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 54,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 55,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 56,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    }
+  ],
+  "A 稳健型-new": [
+    {
+      "day": 1,
+      "probe": true,
+      "quotaMin": 228,
+      "doneMin": 124,
+      "calibration": 0.863,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 2,
+      "probe": false,
+      "quotaMin": 171,
+      "doneMin": 124,
+      "calibration": 0.822,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 3,
+      "probe": false,
+      "quotaMin": 163,
+      "doneMin": 124,
+      "calibration": 0.803,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 4,
+      "probe": false,
+      "quotaMin": 159,
+      "doneMin": 124,
+      "calibration": 0.796,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 5,
+      "probe": false,
+      "quotaMin": 158,
+      "doneMin": 124,
+      "calibration": 0.793,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 6,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.792,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 7,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 8,
+      "probe": true,
+      "quotaMin": 180,
+      "doneMin": 124,
+      "calibration": 0.761,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 9,
+      "probe": false,
+      "quotaMin": 151,
+      "doneMin": 124,
+      "calibration": 0.779,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 10,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.787,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 11,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 12,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 13,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 14,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 15,
+      "probe": true,
+      "quotaMin": 177,
+      "doneMin": 124,
+      "calibration": 0.755,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 16,
+      "probe": false,
+      "quotaMin": 149,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 17,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 18,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 19,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 20,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 21,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 22,
+      "probe": true,
+      "quotaMin": 180,
+      "doneMin": 124,
+      "calibration": 0.76,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 23,
+      "probe": false,
+      "quotaMin": 151,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 24,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 25,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 26,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 27,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 28,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 29,
+      "probe": true,
+      "quotaMin": 179,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 30,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 31,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 32,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 33,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 34,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 35,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 36,
+      "probe": true,
+      "quotaMin": 180,
+      "doneMin": 124,
+      "calibration": 0.759,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 37,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.779,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 38,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 39,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 40,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 41,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 42,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 43,
+      "probe": true,
+      "quotaMin": 179,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 44,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.779,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 45,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.787,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 46,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.789,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 47,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 48,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 124,
+      "calibration": 0.791,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 49,
+      "probe": false,
+      "quotaMin": 157,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 50,
+      "probe": true,
+      "quotaMin": 159,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 51,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 52,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 53,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 56,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 54,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 124,
+      "calibration": 0.758,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 55,
+      "probe": false,
+      "quotaMin": 150,
+      "doneMin": 124,
+      "calibration": 0.778,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 56,
+      "probe": false,
+      "quotaMin": 154,
+      "doneMin": 124,
+      "calibration": 0.786,
+      "stallDays": 0,
+      "negotiate": false
+    }
+  ],
+  "B 突击型-old": [
+    {
+      "day": 1,
+      "probe": false,
+      "quotaMin": 198,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 2,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 3,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 4,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 5,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 6,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 7,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 8,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 9,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 10,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 11,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 12,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 13,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 14,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 15,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 16,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 17,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 18,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 19,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 20,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 21,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 156,
+      "calibration": 0.853,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 22,
+      "probe": false,
+      "quotaMin": 169,
+      "doneMin": 160,
+      "calibration": 0.881,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 23,
+      "probe": false,
+      "quotaMin": 174,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 24,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 25,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 26,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 27,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 28,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 29,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 30,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 31,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 32,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 33,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 34,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 35,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 36,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 37,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 38,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 39,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 40,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 41,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 42,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 43,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 44,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 45,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 46,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 47,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 139,
+      "calibration": 0.79,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 48,
+      "probe": false,
+      "quotaMin": 156,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 49,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 50,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 51,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 52,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 53,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 54,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 55,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 56,
+      "probe": false,
+      "quotaMin": 139,
+      "doneMin": 0,
+      "calibration": 0.7,
+      "stallDays": 0,
+      "negotiate": false
+    }
+  ],
+  "B 突击型-new": [
+    {
+      "day": 1,
+      "probe": true,
+      "quotaMin": 228,
+      "doneMin": 0,
+      "calibration": 1.0,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 2,
+      "probe": false,
+      "quotaMin": 198,
+      "doneMin": 0,
+      "calibration": 1.0,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 3,
+      "probe": false,
+      "quotaMin": 198,
+      "doneMin": 0,
+      "calibration": 1.0,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 4,
+      "probe": false,
+      "quotaMin": 198,
+      "doneMin": 160,
+      "calibration": 0.942,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 5,
+      "probe": false,
+      "quotaMin": 187,
+      "doneMin": 0,
+      "calibration": 0.942,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 6,
+      "probe": false,
+      "quotaMin": 187,
+      "doneMin": 0,
+      "calibration": 0.942,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 7,
+      "probe": false,
+      "quotaMin": 187,
+      "doneMin": 0,
+      "calibration": 0.942,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 8,
+      "probe": true,
+      "quotaMin": 215,
+      "doneMin": 0,
+      "calibration": 0.942,
+      "stallDays": 4,
+      "negotiate": false
+    },
+    {
+      "day": 9,
+      "probe": false,
+      "quotaMin": 187,
+      "doneMin": 160,
+      "calibration": 0.916,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 10,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 11,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 12,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 13,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 4,
+      "negotiate": false
+    },
+    {
+      "day": 14,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 5,
+      "negotiate": false
+    },
+    {
+      "day": 15,
+      "probe": true,
+      "quotaMin": 209,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 6,
+      "negotiate": false
+    },
+    {
+      "day": 16,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 0,
+      "calibration": 0.916,
+      "stallDays": 7,
+      "negotiate": false
+    },
+    {
+      "day": 17,
+      "probe": false,
+      "quotaMin": 181,
+      "doneMin": 160,
+      "calibration": 0.907,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 18,
+      "probe": false,
+      "quotaMin": 180,
+      "doneMin": 0,
+      "calibration": 0.907,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 19,
+      "probe": false,
+      "quotaMin": 180,
+      "doneMin": 0,
+      "calibration": 0.907,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 20,
+      "probe": false,
+      "quotaMin": 180,
+      "doneMin": 160,
+      "calibration": 0.901,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 21,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 160,
+      "calibration": 0.901,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 22,
+      "probe": true,
+      "quotaMin": 205,
+      "doneMin": 160,
+      "calibration": 0.865,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 23,
+      "probe": false,
+      "quotaMin": 171,
+      "doneMin": 0,
+      "calibration": 0.865,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 24,
+      "probe": false,
+      "quotaMin": 171,
+      "doneMin": 0,
+      "calibration": 0.865,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 25,
+      "probe": false,
+      "quotaMin": 171,
+      "doneMin": 0,
+      "calibration": 0.865,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 26,
+      "probe": false,
+      "quotaMin": 171,
+      "doneMin": 0,
+      "calibration": 0.865,
+      "stallDays": 4,
+      "negotiate": false
+    },
+    {
+      "day": 27,
+      "probe": false,
+      "quotaMin": 171,
+      "doneMin": 160,
+      "calibration": 0.886,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 28,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 29,
+      "probe": true,
+      "quotaMin": 202,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 30,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 31,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 4,
+      "negotiate": false
+    },
+    {
+      "day": 32,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 5,
+      "negotiate": false
+    },
+    {
+      "day": 33,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 6,
+      "negotiate": false
+    },
+    {
+      "day": 34,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 0,
+      "calibration": 0.886,
+      "stallDays": 7,
+      "negotiate": false
+    },
+    {
+      "day": 35,
+      "probe": false,
+      "quotaMin": 175,
+      "doneMin": 160,
+      "calibration": 0.894,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 36,
+      "probe": true,
+      "quotaMin": 204,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 37,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 38,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 39,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 4,
+      "negotiate": false
+    },
+    {
+      "day": 40,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 5,
+      "negotiate": false
+    },
+    {
+      "day": 41,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 6,
+      "negotiate": false
+    },
+    {
+      "day": 42,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 7,
+      "negotiate": false
+    },
+    {
+      "day": 43,
+      "probe": true,
+      "quotaMin": 204,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 8,
+      "negotiate": false
+    },
+    {
+      "day": 44,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 0,
+      "calibration": 0.894,
+      "stallDays": 9,
+      "negotiate": false
+    },
+    {
+      "day": 45,
+      "probe": false,
+      "quotaMin": 177,
+      "doneMin": 160,
+      "calibration": 0.897,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 46,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.897,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 47,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 160,
+      "calibration": 0.898,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 48,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 1,
+      "negotiate": false
+    },
+    {
+      "day": 49,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 2,
+      "negotiate": false
+    },
+    {
+      "day": 50,
+      "probe": true,
+      "quotaMin": 204,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 3,
+      "negotiate": true
+    },
+    {
+      "day": 51,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 4,
+      "negotiate": false
+    },
+    {
+      "day": 52,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 5,
+      "negotiate": false
+    },
+    {
+      "day": 53,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 6,
+      "negotiate": false
+    },
+    {
+      "day": 54,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 7,
+      "negotiate": false
+    },
+    {
+      "day": 55,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 8,
+      "negotiate": false
+    },
+    {
+      "day": 56,
+      "probe": false,
+      "quotaMin": 178,
+      "doneMin": 0,
+      "calibration": 0.898,
+      "stallDays": 9,
+      "negotiate": false
+    }
+  ],
+  "C 保守型-old": [
+    {
+      "day": 1,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 2,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 3,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 4,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 5,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 6,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 7,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 8,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 9,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 10,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 11,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 1.0,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 12,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 95,
+      "calibration": 0.988,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 13,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.992,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 14,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.994,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 15,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.996,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 16,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 95,
+      "calibration": 0.985,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 17,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.989,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 18,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.993,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 19,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.995,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 20,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.996,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 21,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.997,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 22,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.998,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 23,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.999,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 24,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.999,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 25,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 95,
+      "calibration": 0.987,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 26,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.991,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 27,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.994,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 28,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.996,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 29,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.997,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 30,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 95,
+      "calibration": 0.986,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 31,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 95,
+      "calibration": 0.981,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 32,
+      "probe": false,
+      "quotaMin": 97,
+      "doneMin": 97,
+      "calibration": 0.987,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 33,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.991,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 34,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.993,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 35,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.995,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 36,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.997,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 37,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.998,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 38,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 95,
+      "calibration": 0.986,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 39,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 95,
+      "calibration": 0.981,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 40,
+      "probe": false,
+      "quotaMin": 97,
+      "doneMin": 97,
+      "calibration": 0.987,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 41,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.991,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 42,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.994,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 43,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.995,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 44,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.997,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 45,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.998,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 46,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.998,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 47,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.999,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 48,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 99,
+      "calibration": 0.999,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 49,
+      "probe": false,
+      "quotaMin": 99,
+      "doneMin": 95,
+      "calibration": 0.987,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 50,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 95,
+      "calibration": 0.982,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 51,
+      "probe": false,
+      "quotaMin": 97,
+      "doneMin": 97,
+      "calibration": 0.987,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 52,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.991,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 53,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 95,
+      "calibration": 0.985,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 54,
+      "probe": false,
+      "quotaMin": 97,
+      "doneMin": 97,
+      "calibration": 0.989,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 55,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.992,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 56,
+      "probe": false,
+      "quotaMin": 98,
+      "doneMin": 98,
+      "calibration": 0.995,
+      "stallDays": 0,
+      "negotiate": false
+    }
+  ],
+  "C 保守型-new": [
+    {
+      "day": 1,
+      "probe": true,
+      "quotaMin": 113,
+      "doneMin": 113,
+      "calibration": 1.08,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 2,
+      "probe": false,
+      "quotaMin": 107,
+      "doneMin": 107,
+      "calibration": 1.11,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 3,
+      "probe": false,
+      "quotaMin": 110,
+      "doneMin": 110,
+      "calibration": 1.14,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 4,
+      "probe": false,
+      "quotaMin": 113,
+      "doneMin": 113,
+      "calibration": 1.17,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 5,
+      "probe": false,
+      "quotaMin": 116,
+      "doneMin": 116,
+      "calibration": 1.2,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 6,
+      "probe": false,
+      "quotaMin": 119,
+      "doneMin": 119,
+      "calibration": 1.23,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 7,
+      "probe": false,
+      "quotaMin": 122,
+      "doneMin": 122,
+      "calibration": 1.26,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 8,
+      "probe": true,
+      "quotaMin": 143,
+      "doneMin": 143,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 9,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 10,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 11,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 12,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 95,
+      "calibration": 1.131,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 13,
+      "probe": false,
+      "quotaMin": 112,
+      "doneMin": 112,
+      "calibration": 1.161,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 14,
+      "probe": false,
+      "quotaMin": 115,
+      "doneMin": 115,
+      "calibration": 1.191,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 15,
+      "probe": true,
+      "quotaMin": 135,
+      "doneMin": 135,
+      "calibration": 1.271,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 16,
+      "probe": false,
+      "quotaMin": 126,
+      "doneMin": 95,
+      "calibration": 1.116,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 17,
+      "probe": false,
+      "quotaMin": 110,
+      "doneMin": 110,
+      "calibration": 1.146,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 18,
+      "probe": false,
+      "quotaMin": 113,
+      "doneMin": 113,
+      "calibration": 1.176,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 19,
+      "probe": false,
+      "quotaMin": 116,
+      "doneMin": 116,
+      "calibration": 1.206,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 20,
+      "probe": false,
+      "quotaMin": 119,
+      "doneMin": 119,
+      "calibration": 1.236,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 21,
+      "probe": false,
+      "quotaMin": 122,
+      "doneMin": 122,
+      "calibration": 1.266,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 22,
+      "probe": true,
+      "quotaMin": 143,
+      "doneMin": 143,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 23,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 24,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 25,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 95,
+      "calibration": 1.131,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 26,
+      "probe": false,
+      "quotaMin": 112,
+      "doneMin": 112,
+      "calibration": 1.161,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 27,
+      "probe": false,
+      "quotaMin": 115,
+      "doneMin": 115,
+      "calibration": 1.191,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 28,
+      "probe": false,
+      "quotaMin": 118,
+      "doneMin": 118,
+      "calibration": 1.221,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 29,
+      "probe": true,
+      "quotaMin": 138,
+      "doneMin": 138,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 30,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 95,
+      "calibration": 1.131,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 31,
+      "probe": false,
+      "quotaMin": 112,
+      "doneMin": 95,
+      "calibration": 1.046,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 32,
+      "probe": false,
+      "quotaMin": 104,
+      "doneMin": 104,
+      "calibration": 1.076,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 33,
+      "probe": false,
+      "quotaMin": 107,
+      "doneMin": 107,
+      "calibration": 1.106,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 34,
+      "probe": false,
+      "quotaMin": 110,
+      "doneMin": 110,
+      "calibration": 1.136,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 35,
+      "probe": false,
+      "quotaMin": 112,
+      "doneMin": 112,
+      "calibration": 1.166,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 36,
+      "probe": true,
+      "quotaMin": 132,
+      "doneMin": 132,
+      "calibration": 1.246,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 37,
+      "probe": false,
+      "quotaMin": 123,
+      "doneMin": 123,
+      "calibration": 1.276,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 38,
+      "probe": false,
+      "quotaMin": 126,
+      "doneMin": 95,
+      "calibration": 1.119,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 39,
+      "probe": false,
+      "quotaMin": 111,
+      "doneMin": 95,
+      "calibration": 1.04,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 40,
+      "probe": false,
+      "quotaMin": 103,
+      "doneMin": 103,
+      "calibration": 1.07,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 41,
+      "probe": false,
+      "quotaMin": 106,
+      "doneMin": 106,
+      "calibration": 1.1,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 42,
+      "probe": false,
+      "quotaMin": 109,
+      "doneMin": 109,
+      "calibration": 1.13,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 43,
+      "probe": true,
+      "quotaMin": 128,
+      "doneMin": 128,
+      "calibration": 1.21,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 44,
+      "probe": false,
+      "quotaMin": 120,
+      "doneMin": 120,
+      "calibration": 1.24,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 45,
+      "probe": false,
+      "quotaMin": 123,
+      "doneMin": 123,
+      "calibration": 1.27,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 46,
+      "probe": false,
+      "quotaMin": 126,
+      "doneMin": 126,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 47,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 48,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 129,
+      "calibration": 1.3,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 49,
+      "probe": false,
+      "quotaMin": 129,
+      "doneMin": 95,
+      "calibration": 1.131,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 50,
+      "probe": true,
+      "quotaMin": 128,
+      "doneMin": 95,
+      "calibration": 1.014,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 51,
+      "probe": false,
+      "quotaMin": 100,
+      "doneMin": 100,
+      "calibration": 1.044,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 52,
+      "probe": false,
+      "quotaMin": 103,
+      "doneMin": 103,
+      "calibration": 1.074,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 53,
+      "probe": false,
+      "quotaMin": 106,
+      "doneMin": 95,
+      "calibration": 1.021,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 54,
+      "probe": false,
+      "quotaMin": 101,
+      "doneMin": 101,
+      "calibration": 1.051,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 55,
+      "probe": false,
+      "quotaMin": 104,
+      "doneMin": 104,
+      "calibration": 1.081,
+      "stallDays": 0,
+      "negotiate": false
+    },
+    {
+      "day": 56,
+      "probe": false,
+      "quotaMin": 107,
+      "doneMin": 107,
+      "calibration": 1.111,
+      "stallDays": 0,
+      "negotiate": false
+    }
+  ]
+}
