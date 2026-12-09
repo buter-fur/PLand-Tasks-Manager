@@ -107,7 +107,7 @@ class AiTaskParser {
     r'^(\d{4})-(\d{2})-(\d{2})$',
   );
   static final RegExp _isoDateTimePattern = RegExp(
-    r'^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2})'
+    r'^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2})'
     r'(?::(\d{2})(?:\.\d{1,6})?)?'
     r'(?:[Zz]|([+-])(\d{2}):?(\d{2}))?$',
   );
@@ -309,6 +309,13 @@ class AiTaskParser {
     if (dateTime == null || !_hasValidDateTimeComponents(dateTime)) {
       return null;
     }
+    final year = int.parse(dateTime.group(1)!);
+    final month = int.parse(dateTime.group(2)!);
+    final day = int.parse(dateTime.group(3)!);
+    if (int.parse(dateTime.group(4)!) == 24) {
+      // 「12 月 9 日 24:00」= 当天结束，按 23:59 记。
+      return DateTime(year, month, day, 23, 59);
+    }
     return DateTime.tryParse(text);
   }
 
@@ -322,7 +329,10 @@ class AiTaskParser {
     final hour = int.parse(match.group(4)!);
     final minute = int.parse(match.group(5)!);
     final second = int.tryParse(match.group(6) ?? '0') ?? -1;
-    if (hour > 23 || minute > 59 || second > 59) {
+    if (hour > 24 || minute > 59 || second > 59) {
+      return false;
+    }
+    if (hour == 24 && (minute != 0 || second > 0)) {
       return false;
     }
     final offsetHour = int.tryParse(match.group(8) ?? '0') ?? -1;

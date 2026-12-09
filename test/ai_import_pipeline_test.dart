@@ -141,6 +141,38 @@ void main() {
     });
   });
 
+  group('24:00 与年份', () {
+    test('「12 月 9 日 24:00」按当天 23:59 解析', () {
+      expect(
+        AiTaskParser.parseDate('2026-12-09T24:00:00'),
+        DateTime(2026, 12, 9, 23, 59),
+      );
+      expect(
+        AiTaskParser.parseDate('2026-12-09 24:00'),
+        DateTime(2026, 12, 9, 23, 59),
+      );
+      expect(AiTaskParser.parseDate('2026-12-09T24:30:00'), isNull);
+    });
+
+    test('模型把年份写成过去时，顺延到下一次同月日', () {
+      final drafts = const AiTaskParser().parse(_taskJson(
+        title: '交作品',
+        due: '2025-12-09T23:59',
+      ));
+      final rolled = rollPastDeadlinesForward(drafts, DateTime(2026, 12, 9));
+      expect(rolled.single.dueAt, DateTime(2026, 12, 9, 23, 59));
+    });
+
+    test('只有两三天的过期时间不动', () {
+      final drafts = const AiTaskParser().parse(_taskJson(
+        title: '交作业',
+        due: '2026-12-06T23:59',
+      ));
+      final rolled = rollPastDeadlinesForward(drafts, DateTime(2026, 12, 9));
+      expect(rolled.single.dueAt, DateTime(2026, 12, 6, 23, 59));
+    });
+  });
+
   group('落库', () {
     test('导入时把阶段时间写进阶段表', () {
       final state = AppState(AppDatabase.inMemory())..initialize();
@@ -182,6 +214,7 @@ void main() {
         apiBase: 'https://api.example.com',
         model: 'demo',
         text: document,
+        now: DateTime(2026, 12, 9),
       );
       expect(client.calls, segments.length + 1);
       expect(result.drafts, hasLength(1));
@@ -198,6 +231,7 @@ void main() {
           apiBase: 'https://api.example.com',
           model: 'demo',
           text: '整理第三章笔记并提交。',
+          now: DateTime(2026, 12, 9),
         ),
         throwsA(isA<AiClientException>()),
       );

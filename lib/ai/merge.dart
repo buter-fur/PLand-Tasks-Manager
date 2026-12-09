@@ -236,6 +236,42 @@ AiDeadlinePatch? _fuzzy({
   return hit;
 }
 
+/// 模型把年份写错成很早以前的日期时（文档只写「12 月 9 日」这种情况），
+/// 把时间顺延到下一次出现的同月日。只处理明显跨年的错误，不动正常的过期时间。
+List<AiTaskDraft> rollPastDeadlinesForward(
+  List<AiTaskDraft> drafts,
+  DateTime now,
+) {
+  return List<AiTaskDraft>.unmodifiable(drafts.map((draft) {
+    final due = _roll(draft.dueAt, now);
+    final stages = <AiStageDraft>[
+      for (final stage in draft.stages) stage.copyWith(dueAt: _roll(stage.dueAt, now)),
+    ];
+    return draft.copyWith(dueAt: due, stages: stages);
+  }));
+}
+
+DateTime? _roll(DateTime? value, DateTime now) {
+  if (value == null) return null;
+  if (now.difference(value).inDays <= 300) {
+    return value;
+  }
+  var candidate = value;
+  var guard = 0;
+  while (candidate.isBefore(now.subtract(const Duration(days: 1))) &&
+      guard < 8) {
+    candidate = DateTime(
+      candidate.year + 1,
+      candidate.month,
+      candidate.day,
+      candidate.hour,
+      candidate.minute,
+    );
+    guard++;
+  }
+  return candidate;
+}
+
 /// 文档里完全没有日期样式的内容时，就不必再花一次调用去核对。
 bool mayContainDates(String text) {
   final pattern = RegExp(

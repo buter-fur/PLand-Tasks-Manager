@@ -324,8 +324,10 @@ class AiImportService {
     required String text,
     Uint8List? imageBytes,
     String? imageMimeType,
+    DateTime? now,
     void Function(AiImportProgress progress)? onProgress,
   }) async {
+    final today = now ?? DateTime.now();
     final trimmed = text.trim();
     final hasImage = imageBytes != null && imageBytes.isNotEmpty;
     if (hasImage) {
@@ -359,6 +361,7 @@ class AiImportService {
         index: index,
         total: segments.length,
         header: header,
+        today: today,
       );
       try {
         collected.addAll(await _extractOnce(
@@ -379,7 +382,7 @@ class AiImportService {
       }
     }
 
-    var drafts = mergeTaskDrafts(collected);
+    var drafts = rollPastDeadlinesForward(mergeTaskDrafts(collected), today);
     if (drafts.isEmpty) {
       return AiImportResult(
         drafts: const <AiTaskDraft>[],
@@ -396,14 +399,18 @@ class AiImportService {
         checkingDeadlines: true,
       ));
       try {
-        drafts = applyDeadlinePatches(
-          drafts,
-          await _resolveDeadlines(
-            apiBase: apiBase,
-            model: model,
-            drafts: drafts,
-            document: trimmed,
+        drafts = rollPastDeadlinesForward(
+          applyDeadlinePatches(
+            drafts,
+            await _resolveDeadlines(
+              apiBase: apiBase,
+              model: model,
+              drafts: drafts,
+              document: trimmed,
+              today: today,
+            ),
           ),
+          today,
         );
       } on AiClientException {
         // 补时间失败不影响已经识别出来的任务，用户可手动选截止时间。
@@ -457,6 +464,7 @@ class AiImportService {
     required String model,
     required List<AiTaskDraft> drafts,
     required String document,
+    required DateTime today,
   }) async {
     final clipped = _clipForDeadline(document);
     final output = await _client.complete(
@@ -466,6 +474,7 @@ class AiImportService {
       userPrompt: buildDeadlineFillUserPrompt(
         tasksJson: buildDeadlineTasksJson(drafts),
         document: clipped,
+        today: today,
       ),
     );
     try {
