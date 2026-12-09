@@ -36,6 +36,7 @@ class _ImportPageState extends State<ImportPage> {
   bool _picking = false;
   bool _loading = false;
   bool _writing = false;
+  String? _loadingNote;
   String? _errorText;
   String? _statusText;
   int _keyReadRevision = 0;
@@ -200,31 +201,30 @@ class _ImportPageState extends State<ImportPage> {
     final input = _selectedInput;
     setState(() {
       _loading = true;
+      _loadingNote = '正在识别';
       _errorText = null;
       _statusText = null;
       _drafts = <_DraftItem>[];
     });
     try {
-      final drafts = await _importService
-          .importDrafts(
-            apiBase: profile.apiBase!,
-            model: profile.apiModel!,
-            text: _combinedText(),
-            imageBytes: input?.imageBytes,
-            imageMimeType: input?.mimeType,
-          )
-          .timeout(const Duration(seconds: 75));
+      final result = await _importService.importDrafts(
+        apiBase: profile.apiBase!,
+        model: profile.apiModel!,
+        text: _combinedText(),
+        imageBytes: input?.imageBytes,
+        imageMimeType: input?.mimeType,
+        onProgress: (progress) {
+          if (!mounted) return;
+          setState(() => _loadingNote = progress.label);
+        },
+      );
       if (!mounted) return;
       setState(() {
-        _drafts = drafts
+        _drafts = result.drafts
             .map((draft) => _DraftItem(draft: draft, dueAt: draft.dueAt))
             .toList(growable: false);
-        _statusText = drafts.isEmpty
-            ? '没有识别到明确任务，请补充作业要求后重试，或改用手动新建。'
-            : '已生成 ${drafts.length} 条草稿。请逐项核对；此时尚未写入任务。';
+        _statusText = _statusFor(result);
       });
-    } on TimeoutException {
-      _showError('处理超时，请检查网络或稍后重试。尚未写入任何任务。');
     } on AiClientException catch (error) {
       _showError('${error.message} 尚未写入任何任务。');
     } on AiImportException catch (error) {
@@ -232,17 +232,72 @@ class _ImportPageState extends State<ImportPage> {
     } catch (_) {
       _showError('生成失败，请检查网络、接口配置或输入内容后重试。尚未写入任何任务。');
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) setState(() {
+        _loading = false;
+        _loadingNote = null;
+      });
     }
+  }
+
+  String _statusFor(AiImportResult result) {
+    if (result.drafts.isEmpty) {
+      return '没有识别到明确任务，请补充作业要求后重试，或改用手动新建。';
+    }
+    final parts = <String>[];
+    if (result.segments > 1) {
+      parts.add('已逐段识别 ${result.segments} 段');
+    }
+    parts.add('生成 ${result.drafts.length} 条草稿');
+    final buffer = StringBuffer('${parts.join('，')}。请逐项核对；此时尚未写入任务。');
+    final missing = result.drafts.where((draft) => draft.dueAt == null).length;
+    if (missing > 0) {
+      buffer.write('还有 $missing 条没在文档里找到截止时间，可统一设置或逐条选择。');
+    } else {
+      final due = result.drafts.first.dueAt!;
+      final shared = result.drafts.every((draft) => draft.dueAt == due);
+      if (shared) {
+        buffer.write('整份文档的截止时间是 ${_formatMonthDay(due)}，全部按这个时间填好。');
+      }
+    }
+    if (result.partial) {
+      buffer.write('有 ${result.failedSegments} 段没能识别，可再试一次或手动补充。');
+    }
+    return buffer.toString();
   }
 
   Future<void> _pickDueAt(_DraftItem item) async {
     if (_busy || !item.selected) return;
+    final picked = await _pickDateTime(existing: item.dueAt);
+    if (picked == null || !mounted) return;
+    setState(() {
+      item.dueAt = picked;
+      _errorText = null;
+    });
+  }
+
+  /// 文档里只写了一个截止日期时，一键套用到所有还没有时间的草稿。
+  Future<void> _pickUnifiedDue() async {
+    if (_busy) return;
+    final targets = _drafts
+        .where((item) => item.selected && item.dueAt == null)
+        .toList(growable: false);
+    if (targets.isEmpty) return;
+    final picked = await _pickDateTime(existing: null);
+    if (picked == null || !mounted) return;
+    setState(() {
+      for (final item in targets) {
+        item.dueAt = picked;
+      }
+      _errorText = null;
+    });
+  }
+
+  Future<DateTime?> _pickDateTime({required DateTime? existing}) async {
     final now = DateTime.now();
-    final existing = item.dueAt?.toLocal();
+    final local = existing?.toLocal();
     final firstDate = DateTime(2000);
     final lastDate = DateTime(2100, 12, 31);
-    final proposedDate = existing ?? now.add(const Duration(days: 1));
+    final proposedDate = local ?? now.add(const Duration(days: 1));
     final initialDate =
         proposedDate.isBefore(firstDate) || proposedDate.isAfter(lastDate)
             ? now
@@ -256,27 +311,24 @@ class _ImportPageState extends State<ImportPage> {
       confirmText: '下一步',
       cancelText: '取消',
     );
-    if (date == null || !mounted) return;
+    if (date == null || !mounted) return null;
     final time = await showTimePicker(
       context: context,
-      initialTime: existing == null
+      initialTime: local == null
           ? const TimeOfDay(hour: 23, minute: 59)
-          : TimeOfDay.fromDateTime(existing),
+          : TimeOfDay.fromDateTime(local),
       helpText: '选择截止时间',
       confirmText: '确定',
       cancelText: '取消',
     );
-    if (time == null || !mounted) return;
-    setState(() {
-      item.dueAt = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time.hour,
-        time.minute,
-      );
-      _errorText = null;
-    });
+    if (time == null || !mounted) return null;
+    return DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
   }
 
   Future<void> _writeSelected() async {
@@ -438,14 +490,19 @@ class _ImportPageState extends State<ImportPage> {
                                       )
                                     : const Icon(Icons.auto_awesome_outlined),
                                 label: Text(
-                                    _loading ? '正在生成，最长等待 75 秒…' : '生成草稿预览'),
+                                  _loading
+                                      ? '${_loadingNote ?? '正在识别'}…'
+                                      : '生成草稿预览',
+                                ),
                                 style: FilledButton.styleFrom(
                                   minimumSize: const Size.fromHeight(50),
                                 ),
                               ),
                               const SizedBox(height: 10),
                               Text(
-                                '生成只产生预览，不会自动入库。API Key 不会显示在页面或草稿中。',
+                                _loading
+                                    ? '长文档会一段一段连续识别，别关页面。'
+                                    : '生成只产生预览，不会自动入库。截止时间按原文填，没写就留空。',
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
@@ -502,12 +559,27 @@ class _ImportPageState extends State<ImportPage> {
                               if (_missingDueCount > 0)
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 8),
-                                  child: Text(
-                                    '选中的草稿中有 $_missingDueCount 条缺少截止时间，请逐条选择后才能写入。',
-                                    style: TextStyle(
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: <Widget>[
+                                      Expanded(
+                                        child: Text(
+                                          '还有 $_missingDueCount 条没填截止时间，填完才能写入。',
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .error),
+                                        ),
+                                      ),
+                                      if (_missingDueCount > 1)
+                                        TextButton(
+                                          onPressed:
+                                              _busy ? null : _pickUnifiedDue,
+                                          child: Text(
+                                              '统一设置（$_missingDueCount 条）'),
+                                        ),
+                                    ],
                                   ),
                                 ),
                               FilledButton.icon(
@@ -612,6 +684,11 @@ class _FilePreview extends StatelessWidget {
   }
 }
 
+String _formatMonthDay(DateTime value) {
+  final local = value.toLocal();
+  return '${local.month} 月 ${local.day} 日';
+}
+
 class _DraftItem {
   final AiTaskDraft draft;
   bool selected;
@@ -644,7 +721,9 @@ class _DraftCard extends StatelessWidget {
     final stageText = draft.stages.isEmpty
         ? '无阶段拆分'
         : draft.stages
-            .map((stage) => '${stage.name} ${(stage.pct * 100).round()}%')
+            .map((stage) =>
+                '${stage.name} ${(stage.pct * 100).round()}%'
+                '${stage.dueAt == null ? '' : '（${_formatMonthDay(stage.dueAt!)}前）'}')
             .join(' → ');
     return Card(
       elevation: 0,
@@ -702,9 +781,9 @@ class _DraftCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text('估时区间：${draft.estMinHours}–${draft.estMaxHours} 小时'),
                 const SizedBox(height: 6),
-                _DraftField(label: '估时依据（est_basis）', value: draft.estBasis),
+                _DraftField(label: '估时依据', value: draft.estBasis),
                 const SizedBox(height: 6),
-                _DraftField(label: '阶段（stages）', value: stageText),
+                _DraftField(label: '阶段', value: stageText),
               ],
             ),
           ),

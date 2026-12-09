@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 
 import 'parser.dart';
 import 'key_vault.dart';
+import 'merge.dart';
+import 'segmenter.dart';
 import 'text_repair.dart';
 import 'prompts.dart';
 
@@ -261,9 +263,52 @@ class AiImportException implements Exception {
   String toString() => message;
 }
 
+class AiImportProgress {
+  /// 当前正在识别的段号（从 1 开始）；核对截止时间时为 0。
+  final int segment;
+  final int total;
+  final bool checkingDeadlines;
+
+  const AiImportProgress({
+    this.segment = 0,
+    this.total = 0,
+    this.checkingDeadlines = false,
+  });
+
+  String get label {
+    if (checkingDeadlines) {
+      return '正在核对截止时间';
+    }
+    if (total <= 1) {
+      return '正在识别';
+    }
+    final current = segment < 1 ? 1 : (segment > total ? total : segment);
+    return '正在识别第 ' + current.toString() + '/' + total.toString() + ' 段';
+  }
+}
+
+class AiImportResult {
+  final List<AiTaskDraft> drafts;
+
+  /// 分段识别时成功识别的段数 / 总段数 / 失败的段数。
+  final int segments;
+  final int failedSegments;
+
+  const AiImportResult({
+    required this.drafts,
+    this.segments = 1,
+    this.failedSegments = 0,
+  });
+
+  bool get partial => failedSegments > 0;
+}
+
 class AiImportService {
   final AiClient _client;
   final AiTaskParser _parser;
+
+  /// 核对截止时间时随原文一起送出的字符上限。
+  static const int deadlineDocumentChars = 14000;
 
   AiImportService({
     AiClient? client,
@@ -271,39 +316,176 @@ class AiImportService {
   })  : _client = client ?? AiClient(),
         _parser = parser;
 
-  Future<List<AiTaskDraft>> importDrafts({
+  /// 一次导入 = 切段 → 逐段识别 → 合并去重 → 补齐截止时间。
+  /// 长文档不会因为只送了一次就只识别出开头一小部分。
+  Future<AiImportResult> importDrafts({
     required String apiBase,
     required String model,
     required String text,
     Uint8List? imageBytes,
     String? imageMimeType,
+    void Function(AiImportProgress progress)? onProgress,
   }) async {
-    final firstOutput = await _client.complete(
+    final trimmed = text.trim();
+    final hasImage = imageBytes != null && imageBytes.isNotEmpty;
+    if (hasImage) {
+      onProgress?.call(const AiImportProgress(segment: 1, total: 1));
+      final drafts = await _extractOnce(
+        apiBase: apiBase,
+        model: model,
+        prompt: trimmed,
+        imageBytes: imageBytes,
+        imageMimeType: imageMimeType,
+      );
+      return AiImportResult(drafts: drafts);
+    }
+
+    final segments = splitForExtraction(trimmed);
+    if (segments.isEmpty) {
+      throw const AiImportException('没有可识别的文字，请粘贴作业要求或选择文件。');
+    }
+    final header = segments.length > 1 ? documentHeader(trimmed) : '';
+    final collected = <AiTaskDraft>[];
+    var failed = 0;
+    Object? firstError;
+
+    for (var index = 0; index < segments.length; index++) {
+      onProgress?.call(AiImportProgress(
+        segment: index + 1,
+        total: segments.length,
+      ));
+      final prompt = buildExtractionUserPrompt(
+        segment: segments[index],
+        index: index,
+        total: segments.length,
+        header: header,
+      );
+      try {
+        collected.addAll(await _extractOnce(
+          apiBase: apiBase,
+          model: model,
+          prompt: prompt,
+        ));
+      } on AiClientException catch (error) {
+        firstError ??= error;
+        failed++;
+      } on AiImportException catch (error) {
+        firstError ??= error;
+        failed++;
+      }
+      if (index == 0 && collected.isEmpty && firstError != null) {
+        // 第一段就失败，多半是地址、Key 或网络的问题，直接报出来。
+        throw firstError;
+      }
+    }
+
+    var drafts = mergeTaskDrafts(collected);
+    if (drafts.isEmpty) {
+      return AiImportResult(
+        drafts: const <AiTaskDraft>[],
+        segments: segments.length,
+        failedSegments: failed,
+      );
+    }
+    final needsDeadline =
+        drafts.any((draft) => draft.dueAt == null) && mayContainDates(trimmed);
+    if (needsDeadline) {
+      onProgress?.call(AiImportProgress(
+        segment: 0,
+        total: segments.length,
+        checkingDeadlines: true,
+      ));
+      try {
+        drafts = applyDeadlinePatches(
+          drafts,
+          await _resolveDeadlines(
+            apiBase: apiBase,
+            model: model,
+            drafts: drafts,
+            document: trimmed,
+          ),
+        );
+      } on AiClientException {
+        // 补时间失败不影响已经识别出来的任务，用户可手动选截止时间。
+      } on FormatException {
+        // 同上。
+      } on AiImportException {
+        // 同上。
+      }
+    }
+    return AiImportResult(
+      drafts: drafts,
+      segments: segments.length,
+      failedSegments: failed,
+    );
+  }
+
+  Future<List<AiTaskDraft>> _extractOnce({
+    required String apiBase,
+    required String model,
+    required String prompt,
+    Uint8List? imageBytes,
+    String? imageMimeType,
+  }) async {
+    final output = await _client.complete(
       apiBase: apiBase,
       model: model,
       systemPrompt: taskExtractionSystemPrompt,
-      userPrompt: text,
+      userPrompt: prompt,
       imageBytes: imageBytes,
       imageMimeType: imageMimeType,
     );
     try {
-      return _parser.parse(firstOutput);
+      return _parser.parse(output);
     } on FormatException {
       final repairedOutput = await _client.complete(
         apiBase: apiBase,
         model: model,
         systemPrompt: repairJsonSystemPrompt,
-        userPrompt: buildRepairJsonUserPrompt(firstOutput),
+        userPrompt: buildRepairJsonUserPrompt(output),
       );
       try {
         return _parser.parse(repairedOutput);
       } on FormatException {
-        throw const AiImportException('无法识别，请改用手动新建');
+        throw const AiImportException('有一段内容没能识别成任务');
       }
     }
   }
-}
 
+  Future<List<AiDeadlinePatch>> _resolveDeadlines({
+    required String apiBase,
+    required String model,
+    required List<AiTaskDraft> drafts,
+    required String document,
+  }) async {
+    final clipped = _clipForDeadline(document);
+    final output = await _client.complete(
+      apiBase: apiBase,
+      model: model,
+      systemPrompt: deadlineFillSystemPrompt,
+      userPrompt: buildDeadlineFillUserPrompt(
+        tasksJson: buildDeadlineTasksJson(drafts),
+        document: clipped,
+      ),
+    );
+    try {
+      return const AiDeadlineParser().parse(output);
+    } on FormatException {
+      return const <AiDeadlinePatch>[];
+    }
+  }
+
+  /// 长文档截断时保留头尾：统一截止时间多半写在开头，进度表多半在结尾。
+  static String _clipForDeadline(String document) {
+    if (document.length <= deadlineDocumentChars) {
+      return document;
+    }
+    final half = deadlineDocumentChars ~/ 2;
+    return document.substring(0, half) +
+        '\n……（中间省略）……\n' +
+        document.substring(document.length - half);
+  }
+}
 
 /// 统一按 UTF-8 解码响应体，避免服务端未声明 charset 时中文乱码。
 String decodeResponseText(List<int> bytes) {

@@ -137,14 +137,15 @@ class TaskRepo {
       insert(task);
       for (final stage in stages) {
         database.db.execute(
-          'INSERT INTO stages(id,task_id,seq,name,est_min,locked) VALUES(?,?,?,?,?,?)',
+          'INSERT INTO stages(id,task_id,seq,name,est_min,locked,due_at) VALUES(?,?,?,?,?,?,?)',
           [
             stage.id,
             stage.taskId,
             stage.seq,
             stage.name,
             stage.estMin,
-            stage.locked ? 1 : 0
+            stage.locked ? 1 : 0,
+            stage.dueAt,
           ],
         );
       }
@@ -159,14 +160,15 @@ class TaskRepo {
   }
 
   void insertStage(Stage stage) => database.db.execute(
-        'INSERT INTO stages(id,task_id,seq,name,est_min,locked) VALUES(?,?,?,?,?,?)',
+        'INSERT INTO stages(id,task_id,seq,name,est_min,locked,due_at) VALUES(?,?,?,?,?,?,?)',
         [
           stage.id,
           stage.taskId,
           stage.seq,
           stage.name,
           stage.estMin,
-          stage.locked ? 1 : 0
+          stage.locked ? 1 : 0,
+          stage.dueAt,
         ],
       );
 

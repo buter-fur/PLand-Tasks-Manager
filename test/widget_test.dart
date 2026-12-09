@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pland/app.dart';
+import 'package:pland/ui/pages/import.dart';
 import 'package:pland/data/db.dart';
 import 'package:pland/state/app_state.dart';
 import 'package:pland/ui/pages/task_edit.dart';
@@ -13,6 +14,26 @@ void main() {
     await tester.pump();
     expect(find.text('第 1 / 7 题'), findsOneWidget);
     expect(find.text('一篇论文布置后，你通常什么时候开始？'), findsOneWidget);
+    state.dispose();
+  });
+
+  testWidgets('AI 导入页在手机宽度下正常排版', (tester) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final state = AppState(AppDatabase.inMemory())..initialize();
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: state,
+        child: const MaterialApp(home: ImportPage()),
+      ),
+    );
+    await tester.pump();
+    // 等联网检测的定时器走完，避免测试结束时留下 pending timer
+    await tester.pump(const Duration(seconds: 4));
+    expect(find.text('生成草稿预览'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     state.dispose();
   });
 

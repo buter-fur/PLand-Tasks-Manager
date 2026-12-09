@@ -6,6 +6,9 @@ class Stage {
   final int estMin;
   final bool locked;
 
+  /// 文档给这一阶段写了时间时才有值（例如「第 5 周交初稿」）。
+  final int? dueAt;
+
   const Stage({
     required this.id,
     required this.taskId,
@@ -13,6 +16,7 @@ class Stage {
     required this.name,
     required this.estMin,
     this.locked = false,
+    this.dueAt,
   });
 
   factory Stage.fromMap(Map<String, Object?> map) => Stage(
@@ -22,6 +26,7 @@ class Stage {
         name: map['name']! as String,
         estMin: map['est_min']! as int,
         locked: map['locked'] == 1,
+        dueAt: map['due_at'] as int?,
       );
 
   Map<String, Object?> toMap() => {
@@ -31,5 +36,6 @@ class Stage {
         'name': name,
         'est_min': estMin,
         'locked': locked ? 1 : 0,
+        'due_at': dueAt,
       };
 }

@@ -38,6 +38,8 @@ jobs:
         run: |
           flutter test test/api_base_test.dart
           flutter test test/text_repair_test.dart
+          flutter test test/ai_parser_test.dart
+          flutter test test/ai_import_pipeline_test.dart
 
       - name: Build Windows release
         run: flutter build windows --release

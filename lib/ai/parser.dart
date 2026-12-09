@@ -4,14 +4,32 @@ class AiStageDraft {
   final String name;
   final double pct;
 
+  /// 文档里给这一阶段写了单独的时间时才有值（例如「第 5 周交初稿」）。
+  final DateTime? dueAt;
+
   const AiStageDraft({
     required this.name,
     required this.pct,
+    this.dueAt,
   });
+
+  AiStageDraft copyWith({
+    String? name,
+    double? pct,
+    DateTime? dueAt,
+    bool clearDue = false,
+  }) {
+    return AiStageDraft(
+      name: name ?? this.name,
+      pct: pct ?? this.pct,
+      dueAt: clearDue ? null : (dueAt ?? this.dueAt),
+    );
+  }
 
   Map<String, Object?> toJson() => <String, Object?>{
         'name': name,
         'pct': pct,
+        'due_at': dueAt?.toIso8601String(),
       };
 }
 
@@ -40,6 +58,31 @@ class AiTaskDraft {
     required this.estBasis,
     List<AiStageDraft> stages = const <AiStageDraft>[],
   }) : stages = List<AiStageDraft>.unmodifiable(stages);
+
+  AiTaskDraft copyWith({
+    String? title,
+    String? detail,
+    DateTime? dueAt,
+    bool clearDue = false,
+    int? importance,
+    int? complexity,
+    double? estMinHours,
+    double? estMaxHours,
+    String? estBasis,
+    List<AiStageDraft>? stages,
+  }) {
+    return AiTaskDraft(
+      title: title ?? this.title,
+      detail: detail ?? this.detail,
+      dueAt: clearDue ? null : (dueAt ?? this.dueAt),
+      importance: importance ?? this.importance,
+      complexity: complexity ?? this.complexity,
+      estMinHours: estMinHours ?? this.estMinHours,
+      estMaxHours: estMaxHours ?? this.estMaxHours,
+      estBasis: estBasis ?? this.estBasis,
+      stages: stages ?? this.stages,
+    );
+  }
 
   Map<String, Object?> toJson() => <String, Object?>{
         'title': title,
@@ -137,13 +180,15 @@ class AiTaskParser {
     if (stageList.length > 6) {
       return null;
     }
-    final stages =
-        maxHours < 2 ? const <AiStageDraft>[] : _parseStages(stageList);
+    final dueAt = parseDate(json['due_at']);
+    final stages = maxHours < 2
+        ? const <AiStageDraft>[]
+        : _parseStages(stageList, taskDue: dueAt);
 
     return AiTaskDraft(
       title: title,
       detail: rawDetail.trim(),
-      dueAt: _parseDueAt(json['due_at']),
+      dueAt: dueAt,
       importance: importance,
       complexity: complexity,
       estMinHours: minHours,
@@ -153,7 +198,10 @@ class AiTaskParser {
     );
   }
 
-  List<AiStageDraft> _parseStages(List<dynamic> rawStages) {
+  List<AiStageDraft> _parseStages(
+    List<dynamic> rawStages, {
+    DateTime? taskDue,
+  }) {
     final validStages = <AiStageDraft>[];
     var total = 0.0;
     for (final rawStage in rawStages) {
@@ -170,7 +218,11 @@ class AiTaskParser {
       if (name.isEmpty || !pct.isFinite || pct <= 0 || pct > 1) {
         continue;
       }
-      validStages.add(AiStageDraft(name: name, pct: pct));
+      validStages.add(AiStageDraft(
+        name: name,
+        pct: pct,
+        dueAt: _stageDue(rawStage['due_at'], taskDue),
+      ));
       total += pct;
     }
     if (validStages.isEmpty || total <= 0) {
@@ -179,7 +231,11 @@ class AiTaskParser {
 
     final normalized = <AiStageDraft>[
       for (final stage in validStages)
-        AiStageDraft(name: stage.name, pct: stage.pct / total),
+        AiStageDraft(
+          name: stage.name,
+          pct: stage.pct / total,
+          dueAt: stage.dueAt,
+        ),
     ];
     final sum = normalized.fold<double>(
       0,
@@ -189,8 +245,21 @@ class AiTaskParser {
     normalized[normalized.length - 1] = AiStageDraft(
       name: last.name,
       pct: last.pct + (1 - sum),
+      dueAt: last.dueAt,
     );
     return List<AiStageDraft>.unmodifiable(normalized);
+  }
+
+  /// 阶段时间必须早于任务截止时间；晚于任务截止时间的按没写处理。
+  DateTime? _stageDue(Object? value, DateTime? taskDue) {
+    final parsed = parseDate(value);
+    if (parsed == null) {
+      return null;
+    }
+    if (taskDue != null && parsed.isAfter(taskDue)) {
+      return null;
+    }
+    return parsed;
   }
 
   static int? _integerInRange(Object? value) {
@@ -216,7 +285,8 @@ class AiTaskParser {
     return hours;
   }
 
-  static DateTime? _parseDueAt(Object? value) {
+  /// 把模型给出的日期字符串解析成本地 DateTime；不符合格式返回 null。
+  static DateTime? parseDate(Object? value) {
     if (value == null) {
       return null;
     }

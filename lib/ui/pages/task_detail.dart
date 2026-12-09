@@ -203,7 +203,8 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
               leading: CircleAvatar(child: Text('${stage.seq}')),
               title: Text(stage.name),
               subtitle: Text(
-                '${formatMinute(stage.estMin)} · ${stageBatches.length} 批',
+                '${formatMinute(stage.estMin)} · ${stageBatches.length} 批'
+                '${stage.dueAt == null ? '' : ' · ${_formatStageDue(stage.dueAt!)}'}',
               ),
               childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               children: [
@@ -417,6 +418,12 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
       ),
     );
   }
+}
+
+/// 阶段里程碑：文档写了「第 5 周交初稿」这类时间时显示在这里。
+String _formatStageDue(int epochMs) {
+  final local = DateTime.fromMillisecondsSinceEpoch(epochMs);
+  return '${local.month} 月 ${local.day} 日前';
 }
 
 class _BatchCard extends StatelessWidget {

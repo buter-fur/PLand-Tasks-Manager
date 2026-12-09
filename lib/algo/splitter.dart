@@ -56,12 +56,16 @@ class StageDraft {
   final int estMin;
   final List<BatchDraft> batches;
 
+  /// 文档给这一阶段写了时间时才有值（epoch 毫秒）。
+  final int? dueAt;
+
   const StageDraft({
     required this.name,
     required this.pct,
     this.seq = 0,
     this.estMin = 0,
     this.batches = const [],
+    this.dueAt,
   });
 
   StageDraft copyWith({
@@ -70,6 +74,7 @@ class StageDraft {
     double? pct,
     int? estMin,
     List<BatchDraft>? batches,
+    int? dueAt,
   }) {
     return StageDraft(
       seq: seq ?? this.seq,
@@ -77,6 +82,7 @@ class StageDraft {
       pct: pct ?? this.pct,
       estMin: estMin ?? this.estMin,
       batches: batches ?? this.batches,
+      dueAt: dueAt ?? this.dueAt,
     );
   }
 }

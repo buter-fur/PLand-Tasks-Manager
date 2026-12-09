@@ -19,7 +19,7 @@ class AppDatabase {
   static AppDatabase inMemory() => AppDatabase._(opener.openMemoryDatabase());
 
   void _migrate() {
-    final version = db.select('PRAGMA user_version').first.columnAt(0) as int;
+    var version = db.select('PRAGMA user_version').first.columnAt(0) as int;
     if (version < 1) {
       db.execute('''
         CREATE TABLE IF NOT EXISTS tasks (
@@ -89,14 +89,21 @@ class AppDatabase {
         INSERT OR IGNORE INTO profile(id) VALUES(1);
         PRAGMA user_version = 1;
       ''');
-      return _migrateTo2();
+      version = 1;
     }
     if (version < 2) {
       _migrateTo2();
+      version = 2;
     }
     if (version < 3) {
       db.execute("ALTER TABLE profile ADD COLUMN stall_days INTEGER NOT NULL DEFAULT 0");
       db.execute('PRAGMA user_version = 3');
+      version = 3;
+    }
+    if (version < 4) {
+      db.execute('ALTER TABLE stages ADD COLUMN due_at INTEGER');
+      db.execute('PRAGMA user_version = 4');
+      version = 4;
     }
   }
 

@@ -172,6 +172,11 @@ class AppState extends ChangeNotifier {
         WHERE planned_date=? AND status IN ('pending','deferred')
         AND task_id IN (SELECT id FROM tasks WHERE status='active')''', [key]);
       for (final card in plan.cards) {
+        // 文档给了阶段时间时，先做时间更紧的阶段；没写时间的阶段保持原顺序。
+        final stageDue = <String, int>{
+          for (final stage in taskRepo.stages(card.taskId))
+            if (stage.dueAt != null) stage.id: stage.dueAt!,
+        };
         final candidates = taskRepo
             .batches(card.taskId)
             .where((batch) =>
@@ -179,7 +184,11 @@ class AppState extends ChangeNotifier {
                     batch.status == BatchStatus.deferred) &&
                 !batch.locked)
             .toList()
-          ..sort((a, b) => a.seq.compareTo(b.seq));
+          ..sort((a, b) {
+            final byStage = _stageDeadlineKey(a, stageDue)
+                .compareTo(_stageDeadlineKey(b, stageDue));
+            return byStage != 0 ? byStage : a.seq.compareTo(b.seq);
+          });
         var index = 0;
         for (final _ in card.newBatchMinutes) {
           if (index >= candidates.length) break;
@@ -214,6 +223,7 @@ class AppState extends ChangeNotifier {
           seq: draft.seq,
           name: draft.name,
           estMin: draft.estMin,
+          dueAt: draft.dueAt,
         ));
       }
       final newBatches = split.batches
@@ -299,6 +309,7 @@ class AppState extends ChangeNotifier {
               .map((stage) => StageDraft(
                     name: stage.name,
                     pct: stage.estMin.toDouble(),
+                    dueAt: stage.dueAt,
                   ))
               .toList(growable: false);
       final split = splitTask(
@@ -324,6 +335,7 @@ class AppState extends ChangeNotifier {
           seq: oldStageSeq + draft.seq,
           name: draft.name,
           estMin: draft.estMin,
+          dueAt: draft.dueAt,
         ));
       }
       for (final draft in split.batches) {
@@ -336,6 +348,14 @@ class AppState extends ChangeNotifier {
         ));
       }
     });
+  }
+
+  static const int _noStageDeadline = 1 << 62;
+
+  int _stageDeadlineKey(Batch batch, Map<String, int> stageDue) {
+    final stageId = batch.stageId;
+    if (stageId == null) return _noStageDeadline;
+    return stageDue[stageId] ?? _noStageDeadline;
   }
 
   BatchDraft _toBatchDraft(Batch batch) {
@@ -858,7 +878,11 @@ class AppState extends ChangeNotifier {
     saveTask(
       task,
       stageDrafts: draft.stages
-          .map((stage) => StageDraft(name: stage.name, pct: stage.pct))
+          .map((stage) => StageDraft(
+                name: stage.name,
+                pct: stage.pct,
+                dueAt: stage.dueAt?.millisecondsSinceEpoch,
+              ))
           .toList(growable: false),
     );
     return task;
