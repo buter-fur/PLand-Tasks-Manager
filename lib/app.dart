@@ -13,6 +13,7 @@ import 'ui/pages/task_edit.dart';
 import 'ui/pages/tasks.dart';
 import 'ui/pages/today.dart';
 import 'ui/theme.dart';
+import 'ui/widgets/new_task_fab.dart';
 
 class PLandRoot extends StatelessWidget {
   final AppState appState;
@@ -201,25 +202,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
       ),
       floatingActionButton: index == 2
           ? null
-          : Tooltip(
-              message: '新建一件要做的事。长按这里，可以让模型读作业要求自动拆好。',
-              child: GestureDetector(
-                onLongPress: _aiImport,
-                child: MediaQuery.sizeOf(context).width < 600
-                    ? FloatingActionButton(
-                        onPressed: _newTask,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Icon(Icons.add_rounded, size: 26),
-                      )
-                    : FloatingActionButton.extended(
-                        onPressed: _newTask,
-                        icon: Icon(Icons.add_rounded, size: 20),
-                        label: Text('新建'),
-                      ),
-              ),
-            ),
+          : NewTaskFab(onNew: _newTask, onAiImport: _aiImport),
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
           color: Pc.surface,
