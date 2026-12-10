@@ -101,7 +101,20 @@ jobs:
           flutter test test/ai_parser_test.dart
           flutter test test/ai_import_pipeline_test.dart
       - name: Build
-        run: flutter build apk --release
+        run: |
+          set -o pipefail
+          flutter build apk --release 2>&1 | tee build-android.log
+      - name: Publish build log when it fails
+        if: failure()
+        run: |
+          tail -c 20000 build-android.log > fail-android.log || true
+      - name: Upload failure log as release
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ci-android-log
+          name: Android CI log
+          body_path: fail-android.log
       - name: Package
         run: cp build/app/outputs/flutter-apk/app-release.apk PLand-Android.apk
       - uses: actions/upload-artifact@v4
