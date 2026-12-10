@@ -84,6 +84,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.1
