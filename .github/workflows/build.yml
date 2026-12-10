@@ -1,0 +1,122 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+      - run: flutter pub get
+      - name: Unit tests (pure Dart)
+        run: |
+          flutter test test/api_base_test.dart
+          flutter test test/text_repair_test.dart
+          flutter test test/ai_parser_test.dart
+          flutter test test/ai_import_pipeline_test.dart
+      - name: Build
+        run: flutter build windows --release
+      - name: Package
+        shell: pwsh
+        run: |
+          $src = "build\windows\x64\runner\Release"
+          Compress-Archive -Path "$src\*" -DestinationPath PLand-Windows-x64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: PLand-Windows-x64.zip
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - name: Enable macOS desktop
+        run: flutter config --enable-macos-desktop
+      - run: flutter pub get
+      - name: Unit tests (pure Dart)
+        run: |
+          flutter test test/api_base_test.dart
+          flutter test test/text_repair_test.dart
+          flutter test test/ai_parser_test.dart
+          flutter test test/ai_import_pipeline_test.dart
+      - name: Build
+        run: flutter build macos --release
+      - name: Package
+        run: ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/pland.app PLand-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: PLand-macOS.zip
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Unit tests (pure Dart)
+        run: |
+          flutter test test/api_base_test.dart
+          flutter test test/text_repair_test.dart
+          flutter test test/ai_parser_test.dart
+          flutter test test/ai_import_pipeline_test.dart
+      - name: Build
+        run: flutter build apk --release
+      - name: Package
+        run: cp build/app/outputs/flutter-apk/app-release.apk PLand-Android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: PLand-Android.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, macos, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: List files
+        run: find artifacts -type f -exec ls -lh {} \;
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          generate_release_notes: true

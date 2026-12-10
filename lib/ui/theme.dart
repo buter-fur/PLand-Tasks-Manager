@@ -59,7 +59,7 @@ abstract final class PcMotion {
   static Curve emphasized = Cubic(0.2, 0, 0, 1);
 }
 
-String kPcVersion = '1.0.0 (1)';
+String kPcVersion = '1.1.0 (2)';
 
 abstract final class PcTheme {
   static ThemeData build({Brightness brightness = Brightness.light}) {
